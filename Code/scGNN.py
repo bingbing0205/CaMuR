@@ -143,11 +143,11 @@ class CaMuR(nn.Module):
 
         tf_embed = self.tf_linear1(embed)
         tf_embed = F.elu(tf_embed)
-        tf_embed = F.dropout(tf_embed,p=0.01)
+        tf_embed = F.dropout(tf_embed,p=0.01,training=self.training)
         target_embed = self.target_linear1(embed)
         
         target_embed = F.elu(target_embed)
-        target_embed = F.dropout(target_embed, p=0.01)
+        target_embed = F.dropout(target_embed, p=0.01,training=self.training)
 
         feature_gate = self.Adprm(target_embed)
        
