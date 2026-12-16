@@ -375,7 +375,7 @@ class MoEgate(nn.Module):
         clean_logits_2 = x2 @ self.w2_gate
         
 #         8*8 8*4
-        if self.noisy_gating :
+        if self.noisy_gating and self.training:
             raw_noise_stddev_1 = x @ self.w_noise
             raw_noise_stddev_2 = x2 @ self.w_noise
 #             8*8 8*4
