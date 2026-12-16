@@ -92,10 +92,16 @@ if not os.path.exists('../Result/'+net_type+'/'+data_type+' '+str(args.num)):
 
 
 
-data_input = pd.read_csv(exp_file,index_col=0)
-text_input = pd.read_csv(text_file,index_col=0).values
-promoter_input = pd.read_csv(promoter_file,index_col=0).values
-protein_input = pd.read_csv(protein_file,index_col=0).values
+data_input = pd.read_csv(exp_file, index_col=0)
+text_input = pd.read_csv(text_file, index_col=0)
+promoter_input = pd.read_csv(promoter_file, index_col=0)
+protein_input = pd.read_csv(protein_file, index_col=0)
+
+gene_order = data_input.index
+
+text_input = text_input.loc[gene_order]
+promoter_input = promoter_input.loc[gene_order]
+protein_input = protein_input.loc[gene_order]
 
 loader = load_data(data_input)
 feature = loader.exp_data()
